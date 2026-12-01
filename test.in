@@ -1,0 +1,12 @@
+text "Hello"
+
+ol {
+  li "Hello"
+  li "Hello" bold
+
+  div {
+    text "Hello"
+    bold "to"
+    text "The website
+  }
+}
