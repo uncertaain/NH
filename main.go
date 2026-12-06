@@ -1,10 +1,16 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 func main() {
-	var src = `text "Hello"`
+	var src = `h1 "Welcome"
+	text "Hello"`
 
-	tokens := GetTokens(src)
-	fmt.Println(ProcessLine(tokens))
+	for _, line := range strings.Split(src, "\n") {
+		tokens := GetTokens(line)
+		fmt.Println(ProcessLine(tokens))
+	}
 }
