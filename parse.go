@@ -4,6 +4,7 @@ import "unicode"
 
 const (
 	IDENTIFIER = 0
+	STRING_LIT = 1
 )
 
 type Token struct {
@@ -11,7 +12,7 @@ type Token struct {
 	value      string
 }
 
-func handleString(line string, i *int) Token {
+func handleIdentifier(line string, i *int) Token {
 	var data string
 
 	for unicode.IsLetter(rune(line[*i])) {
@@ -25,13 +26,35 @@ func handleString(line string, i *int) Token {
 	}
 }
 
+func handleStringLiteral(line string, i *int) Token {
+	var data string
+
+	*i++
+	// TODO[0]    Only supports \" at the moment
+	for line[*i] != '"' || line[*i-1] == '\\' {
+		if line[*i-1] == '\\' {
+			data = data[:len(data)-1]
+		}
+
+		data += string(line[*i])
+		*i++
+	}
+
+	return Token{
+		STRING_LIT,
+		data,
+	}
+}
+
 func GetTokens(line string) []Token {
-	var i = 0
+	var i int = 0
 	var tokens []Token
 
 	for i < len(line) {
 		if unicode.IsLetter(rune(line[i])) {
-			tokens = append(tokens, handleString(line, &i))
+			tokens = append(tokens, handleIdentifier(line, &i))
+		} else if rune(line[i]) == '"' {
+			tokens = append(tokens, handleStringLiteral(line, &i))
 		}
 
 		i++
