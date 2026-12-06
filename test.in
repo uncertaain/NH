@@ -1,11 +1,14 @@
-text "Hello"
+text "hello"
 
 ol {
   li "Hello"
   li "Hello" bold
+  li {
+    text "Hi" bold
+  }
 
   div {
-    text "Hello"
+    text "Welcome"
     bold "to"
     text "The website
   }
