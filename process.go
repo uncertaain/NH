@@ -24,7 +24,9 @@ func getArgs(tokens []Token) string {
 	// TODO[4] this doesn't do any error handling and will crash given incorrect syntax
 	for ; tokens[pos].value != "]"; pos++ {
 		if tokens[pos].token_type == STRING_LIT {
-			args += "\"" + tokens[pos].value + "\" "
+			args += "\"" + tokens[pos].value + "\""
+		} else if tokens[pos].value == "," {
+			args += " "
 		} else {
 			args += tokens[pos].value
 		}

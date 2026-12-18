@@ -1,2 +1,2 @@
 h1 "Hello"
-text "welcome." [id="myid1"]
+text "welcome." [id="myid1", style="color: red;"]

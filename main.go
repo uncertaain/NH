@@ -2,15 +2,24 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
 func main() {
-	var src = `h1 "Welcome"
-	text "Hello" [id="mytext"]`
+	data, err := os.ReadFile("test.in")
+	if err != nil {
+		panic(err)
+	}
 
+	src := strings.ReplaceAll(string(data), "\r\n", "\n")
+
+	var output string
 	for _, line := range strings.Split(src, "\n") {
 		tokens := GetTokens(line)
-		fmt.Println(ProcessLine(tokens))
+		output += ProcessLine(tokens) + "\n"
 	}
+
+	fmt.Println(output)
+	os.WriteFile("out.html", []byte(output), 0644)
 }
