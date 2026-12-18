@@ -1,10 +1,13 @@
 package main
 
-import "unicode"
+import (
+	"unicode"
+)
 
 const (
 	IDENTIFIER = 0
 	STRING_LIT = 1
+	CHARACTER  = 2
 )
 
 type Token struct {
@@ -39,10 +42,18 @@ func handleStringLiteral(line string, i *int) Token {
 		data += string(line[*i])
 		*i++
 	}
+	*i++
 
 	return Token{
 		STRING_LIT,
 		data,
+	}
+}
+
+func handleWhitespace(line string, i *int) {
+	*i++
+	for unicode.IsSpace(rune(line[*i])) {
+		*i++
 	}
 }
 
@@ -55,9 +66,12 @@ func GetTokens(line string) []Token {
 			tokens = append(tokens, handleIdentifier(line, &i))
 		} else if rune(line[i]) == '"' {
 			tokens = append(tokens, handleStringLiteral(line, &i))
+		} else if unicode.IsSpace(rune(line[i])) {
+			handleWhitespace(line, &i)
+		} else {
+			tokens = append(tokens, Token{CHARACTER, string(line[i])})
+			i++
 		}
-
-		i++
 	}
 
 	return tokens

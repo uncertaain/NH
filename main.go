@@ -7,7 +7,7 @@ import (
 
 func main() {
 	var src = `h1 "Welcome"
-	text "Hello"`
+	text "Hello" [id="mytext"]`
 
 	for _, line := range strings.Split(src, "\n") {
 		tokens := GetTokens(line)

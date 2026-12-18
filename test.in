@@ -1,15 +1,2 @@
-text "hello"
-
-ol {
-  li "Hello"
-  li "Hello" bold
-  li {
-    text "Hi" bold
-  }
-
-  div {
-    text "Welcome"
-    bold "to"
-    text "The website
-  }
-}
+h1 "Hello"
+text "welcome." [id="myid1"]

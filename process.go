@@ -7,22 +7,44 @@ import (
 
 // Takes in a string content and wraps it in an html element
 // e.g. wrapContent("Hello", "p") would give <p>Hello</p>
-func wrapContent(content string, element string) string {
-	return fmt.Sprintf("<%s>%s</%s>", element, content, element)
+func wrapContent(content string, element string, args string) string {
+	return fmt.Sprintf("<%s %s>%s</%s>", element, args, content, element)
+}
+
+func getArgs(tokens []Token) string {
+	if len(tokens) == 2 {
+		return ""
+	}
+
+	// TODO[3] add asserts here
+
+	var args string
+
+	pos := 3
+	// TODO[4] this doesn't do any error handling and will crash given incorrect syntax
+	for ; tokens[pos].value != "]"; pos++ {
+		if tokens[pos].token_type == STRING_LIT {
+			args += "\"" + tokens[pos].value + "\" "
+		} else {
+			args += tokens[pos].value
+		}
+	}
+
+	return args
 }
 
 // ? untested
 func processText(tokens []Token) string {
 	// TODO[1] error handling
-
-	return wrapContent(tokens[1].value, "p")
+	args := getArgs(tokens)
+	return wrapContent(tokens[1].value, "p", args)
 }
 
 // ? untested
 func processHeader(tokens []Token) string {
 	// TODO[2] error handling
-
-	return wrapContent(tokens[1].value, tokens[0].value)
+	args := getArgs(tokens)
+	return wrapContent(tokens[1].value, tokens[0].value, args)
 }
 
 func ProcessLine(tokens []Token) string {
