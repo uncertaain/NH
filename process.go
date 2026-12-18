@@ -57,12 +57,31 @@ func processButton(tokens []Token) string {
 }
 
 // ? untested
+func processClassDecl(tokens []Token) string {
+
+	// NOTE i don't particularly like this but whatever
+	var new_tokens = []Token{tokens[2], tokens[3], {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}}
+
+	for i := 5; i < len(tokens); i++ {
+		new_tokens = append(new_tokens, tokens[i])
+	}
+
+	if len(tokens) <= 4 {
+		new_tokens = append(new_tokens, Token{CHARACTER, "]"})
+	}
+
+	return ProcessLine(new_tokens)
+}
+
+// ? untested
 func ProcessLine(tokens []Token) string {
 	if len(tokens) == 0 {
 		return ""
 	}
 
-	if tokens[0].token_type == IDENTIFIER {
+	switch tokens[0].token_type {
+
+	case IDENTIFIER:
 		if tokens[0].value == "text" {
 			return processText(tokens)
 		} else if slices.Contains([]string{"h1", "h2", "h3", "h4", "h5", "h6"}, tokens[0].value) {
@@ -70,6 +89,12 @@ func ProcessLine(tokens []Token) string {
 		} else if tokens[0].value == "button" {
 			return processButton(tokens)
 		}
+
+	case CHARACTER:
+		if tokens[0].value == "@" {
+			return processClassDecl(tokens)
+		}
+
 	}
 
 	return ""

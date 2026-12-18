@@ -7,5 +7,6 @@ ul
 ol
 li
 nesting
-ids
-classes
+
+id shorthand
+id + class combined shorthand

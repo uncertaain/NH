@@ -1,4 +1,2 @@
-h1 "Hello"
-text "welcome." [id="myid1", style="color: red;"]
-
-button "Hello" [onclick="runthis()"]
+@bold h1 "Welcome"
+@italic text "hello" [id="mytext"]
