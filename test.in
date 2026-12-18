@@ -1,2 +1,2 @@
 @bold h1 "Welcome"
-@italic text "hello" [id="mytext"]
+@bold link "click me!" [href="google.com"]

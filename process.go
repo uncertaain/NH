@@ -76,6 +76,12 @@ func processClassDecl(tokens []Token) string {
 	return ProcessLine(new_tokens)
 }
 
+func processLink(tokens []Token) string {
+	// TODO[1] error handling
+	args := getArgs(tokens)
+	return wrapContent(tokens[1].value, "a", args)
+}
+
 // ? untested
 func ProcessLine(tokens []Token) string {
 	if len(tokens) == 0 {
@@ -91,6 +97,8 @@ func ProcessLine(tokens []Token) string {
 			return processHeader(tokens)
 		} else if tokens[0].value == "button" {
 			return processButton(tokens)
+		} else if tokens[0].value == "link" {
+			return processLink(tokens)
 		}
 
 	case CHARACTER:
