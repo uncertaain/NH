@@ -58,6 +58,10 @@ func processButton(tokens []Token) string {
 
 // ? untested
 func ProcessLine(tokens []Token) string {
+	if len(tokens) == 0 {
+		return ""
+	}
+
 	if tokens[0].token_type == IDENTIFIER {
 		if tokens[0].value == "text" {
 			return processText(tokens)
