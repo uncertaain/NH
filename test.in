@@ -1,2 +1,3 @@
 h1 "Hello"
 text "welcome." [id="myid1", style="color: red;"]
+button "Hello" [onclick="runthis()"]
