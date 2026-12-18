@@ -8,7 +8,10 @@ import (
 // Takes in a string content and wraps it in an html element
 // e.g. wrapContent("Hello", "p") would give <p>Hello</p>
 func wrapContent(content string, element string, args string) string {
-	return fmt.Sprintf("<%s %s>%s</%s>", element, args, content, element)
+	if args != "" {
+		return fmt.Sprintf("<%s %s>%s</%s>", element, args, content, element)
+	}
+	return fmt.Sprintf("<%s>%s</%s>", element, content, element)
 }
 
 func getArgs(tokens []Token) string {
