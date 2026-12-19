@@ -1,2 +1,1 @@
-@bold h1 "Welcome"
-@bold link "click me!" [href="google.com"]
+!id1 text "Hello" [color="red"]

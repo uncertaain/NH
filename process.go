@@ -76,6 +76,23 @@ func processClassDecl(tokens []Token) string {
 	return ProcessLine(new_tokens)
 }
 
+// ? untested
+func processIdDecl(tokens []Token) string {
+
+	// NOTE i don't particularly like this but whatever
+	var new_tokens = []Token{tokens[2], tokens[3], {CHARACTER, "["}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}}
+
+	for i := 5; i < len(tokens); i++ {
+		new_tokens = append(new_tokens, tokens[i])
+	}
+
+	if len(tokens) <= 4 {
+		new_tokens = append(new_tokens, Token{CHARACTER, "]"})
+	}
+
+	return ProcessLine(new_tokens)
+}
+
 func processLink(tokens []Token) string {
 	// TODO[1] error handling
 	args := getArgs(tokens)
@@ -104,6 +121,8 @@ func ProcessLine(tokens []Token) string {
 	case CHARACTER:
 		if tokens[0].value == "@" {
 			return processClassDecl(tokens)
+		} else if tokens[0].value == "!" {
+			return processIdDecl(tokens)
 		}
 
 	}
