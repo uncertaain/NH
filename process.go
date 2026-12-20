@@ -23,9 +23,15 @@ func getArgs(tokens []Token) string {
 
 	// TODO[2] add asserts here
 
+	var pos int
+	for i := 0; i < len(tokens); i++ {
+		if tokens[i].value == "[" {
+			pos = i + 1
+		}
+	}
+
 	var args string
 
-	pos := 3
 	// TODO[3] this doesn't do any error handling and will crash given incorrect syntax
 	for ; tokens[pos].value != "]"; pos++ {
 		if tokens[pos].token_type == STRING_LIT {
@@ -112,7 +118,10 @@ func processDiv(tokens []Token) string {
 }
 
 func processEndBlock(tokens []Token) string {
-	return "</div>"
+	// TODO ERROR HANDLING WHEN STACK IS EMPTY
+	last_value := nesting_stack[len(nesting_stack)-1]
+	nesting_stack = nesting_stack[:len(nesting_stack)-1]
+	return fmt.Sprintf("</%s>", last_value)
 }
 
 // ? untested
