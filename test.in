@@ -1,1 +1,11 @@
-img [src="myimage.png", alt="myimage"]
+ol
+  li 
+    text "Coffee"
+  end
+  li 
+    text "Tea"
+  end
+  li 
+    text "Milk"
+  end
+end

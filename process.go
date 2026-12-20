@@ -129,6 +129,16 @@ func processImage(tokens []Token) string {
 	return fmt.Sprintf("<img %s>", args)
 }
 
+func processBlockOpen(tokens []Token) string {
+	args := getArgs(tokens)
+	nesting_stack = append(nesting_stack, tokens[0].value)
+
+	if len(args) > 0 {
+		return fmt.Sprintf("<%s %s>", tokens[0].value, args)
+	}
+	return fmt.Sprintf("<%s>", tokens[0].value)
+}
+
 // ? untested
 func ProcessLine(tokens []Token) string {
 	if len(tokens) == 0 {
@@ -152,6 +162,8 @@ func ProcessLine(tokens []Token) string {
 			return processEndBlock()
 		} else if tokens[0].value == "img" {
 			return processImage(tokens)
+		} else if tokens[0].value == "ul" || tokens[0].value == "li" || tokens[0].value == "ol" {
+			return processBlockOpen(tokens)
 		}
 
 	case CHARACTER:

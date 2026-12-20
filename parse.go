@@ -52,7 +52,7 @@ func handleStringLiteral(line string, i *int) Token {
 
 func handleWhitespace(line string, i *int) {
 	*i++
-	for unicode.IsSpace(rune(line[*i])) {
+	for *i < len(line) && unicode.IsSpace(rune(line[*i])) {
 		*i++
 	}
 }

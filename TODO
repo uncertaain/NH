@@ -1,14 +1,13 @@
 0.1:
 
-ul
-ol
-li
-nesting
 id + class combined shorthand
 tests
+documentation
 
 imports?
 constants / variables?
 
 0.2:
 allow for multiple statements to be written on the same line
+lists shorthand (not having to write li)
+implied text without having to specify
