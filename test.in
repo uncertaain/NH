@@ -1,5 +1,1 @@
-div [id="mydiv", class="notmyclass"]
-  div [style="width:200px; height:400px; background-color: red", id="innerdiv"]
-    text "Hello from a div" [style="color: blue"]
-  end
-end
+img [src="myimage.png", alt="myimage"]

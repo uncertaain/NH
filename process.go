@@ -117,11 +117,16 @@ func processDiv(tokens []Token) string {
 	return "<div>"
 }
 
-func processEndBlock(tokens []Token) string {
+func processEndBlock() string {
 	// TODO ERROR HANDLING WHEN STACK IS EMPTY
 	last_value := nesting_stack[len(nesting_stack)-1]
 	nesting_stack = nesting_stack[:len(nesting_stack)-1]
 	return fmt.Sprintf("</%s>", last_value)
+}
+
+func processImage(tokens []Token) string {
+	args := getArgs(tokens)
+	return fmt.Sprintf("<img %s>", args)
 }
 
 // ? untested
@@ -144,7 +149,9 @@ func ProcessLine(tokens []Token) string {
 		} else if tokens[0].value == "div" {
 			return processDiv(tokens)
 		} else if tokens[0].value == "end" {
-			return processEndBlock(tokens)
+			return processEndBlock()
+		} else if tokens[0].value == "img" {
+			return processImage(tokens)
 		}
 
 	case CHARACTER:
