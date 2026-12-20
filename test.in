@@ -1,1 +1,3 @@
-!id1_value text "Hello" [color="red"]
+div
+  text "Hello from a div"
+end

@@ -99,6 +99,14 @@ func processLink(tokens []Token) string {
 	return wrapContent(tokens[1].value, "a", args)
 }
 
+func processDiv(tokens []Token) string {
+	return "<div>"
+}
+
+func processEndBlock(tokens []Token) string {
+	return "</div>"
+}
+
 // ? untested
 func ProcessLine(tokens []Token) string {
 	if len(tokens) == 0 {
@@ -116,6 +124,10 @@ func ProcessLine(tokens []Token) string {
 			return processButton(tokens)
 		} else if tokens[0].value == "link" {
 			return processLink(tokens)
+		} else if tokens[0].value == "div" {
+			return processDiv(tokens)
+		} else if tokens[0].value == "end" {
+			return processEndBlock(tokens)
 		}
 
 	case CHARACTER:

@@ -18,7 +18,7 @@ type Token struct {
 func handleIdentifier(line string, i *int) Token {
 	var data string
 
-	for unicode.IsLetter(rune(line[*i])) || unicode.IsNumber(rune(line[*i])) || line[*i] == '_' {
+	for *i < len(line) && (unicode.IsLetter(rune(line[*i])) || unicode.IsNumber(rune(line[*i])) || line[*i] == '_') {
 		data += string(rune(line[*i]))
 		*i++
 	}
