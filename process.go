@@ -129,6 +129,14 @@ func processBlockOpen(tokens []Token) string {
 	return fmt.Sprintf("<%s>", tokens[0].value)
 }
 
+func processListItem(tokens []Token) string {
+	if len(tokens) > 1 && tokens[1].token_type == STRING_LIT {
+		args := getArgs(tokens)
+		return wrapContent(tokens[1].value, tokens[0].value, args)
+	}
+	return processBlockOpen(tokens)
+}
+
 // ? untested
 func ProcessLine(tokens []Token) string {
 	if len(tokens) == 0 {
@@ -152,8 +160,10 @@ func ProcessLine(tokens []Token) string {
 			return processEndBlock()
 		} else if tokens[0].value == "img" {
 			return processImage(tokens)
-		} else if tokens[0].value == "ul" || tokens[0].value == "li" || tokens[0].value == "ol" {
+		} else if tokens[0].value == "ul" || tokens[0].value == "ol" {
 			return processBlockOpen(tokens)
+		} else if tokens[0].value == "li" {
+			return processListItem(tokens)
 		}
 
 	case CHARACTER:

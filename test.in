@@ -1,14 +1,8 @@
-div
-  h1 "Welcome!"
-end
-ol
-  li 
-    text "Coffee"
-  end
-  li 
-    text "Tea"
-  end
-  li 
-    text "Milk"
+ol [style="width:100px; height:100px; background-color: black"]
+  li "AAA" [style="color: red"]
+  li "BBB" [style="color: blue"]
+  li "CCC" [style="color: green"]
+  li [style="width: 20px; height: 20px; background-color: pink;"]
+    h1 "Hi"
   end
 end
