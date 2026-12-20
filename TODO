@@ -3,7 +3,7 @@
 id + class combined shorthand
 tests
 documentation
-
+make li be able to be both a block, and not a block e.g li text "Hello" end, or li "Hello"
 imports?
 constants / variables?
 

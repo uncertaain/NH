@@ -107,16 +107,6 @@ func processLink(tokens []Token) string {
 	return wrapContent(tokens[1].value, "a", args)
 }
 
-func processDiv(tokens []Token) string {
-	args := getArgs(tokens)
-	nesting_stack = append(nesting_stack, "div")
-
-	if len(args) > 0 {
-		return fmt.Sprintf("<div %s>", args)
-	}
-	return "<div>"
-}
-
 func processEndBlock() string {
 	// TODO ERROR HANDLING WHEN STACK IS EMPTY
 	last_value := nesting_stack[len(nesting_stack)-1]
@@ -157,7 +147,7 @@ func ProcessLine(tokens []Token) string {
 		} else if tokens[0].value == "link" {
 			return processLink(tokens)
 		} else if tokens[0].value == "div" {
-			return processDiv(tokens)
+			return processBlockOpen(tokens)
 		} else if tokens[0].value == "end" {
 			return processEndBlock()
 		} else if tokens[0].value == "img" {
