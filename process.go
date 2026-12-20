@@ -5,6 +5,8 @@ import (
 	"slices"
 )
 
+var nesting_stack []string
+
 // Takes in a string content and wraps it in an html element
 // e.g. wrapContent("Hello", "p") would give <p>Hello</p>
 func wrapContent(content string, element string, args string) string {
@@ -15,7 +17,7 @@ func wrapContent(content string, element string, args string) string {
 }
 
 func getArgs(tokens []Token) string {
-	if len(tokens) == 2 {
+	if len(tokens) <= 2 {
 		return ""
 	}
 
@@ -100,6 +102,12 @@ func processLink(tokens []Token) string {
 }
 
 func processDiv(tokens []Token) string {
+	args := getArgs(tokens)
+	nesting_stack = append(nesting_stack, "div")
+
+	if len(args) > 0 {
+		return fmt.Sprintf("<div %s>", args)
+	}
 	return "<div>"
 }
 
