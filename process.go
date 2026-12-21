@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"slices"
+	"strings"
 )
 
 var nesting_stack []string
@@ -153,6 +154,15 @@ func processListItem(tokens []Token) string {
 	return processBlockOpen(tokens)
 }
 
+func processImport(tokens []Token) string {
+	// TODO Make it so that all imports happen in head by default if at top of file
+	parts := strings.Split(tokens[1].value, ".")
+	if parts[1] == "css" {
+		return fmt.Sprintf("<link rel=\"stylesheet\" href=\"%s\">", tokens[1].value)
+	}
+	return fmt.Sprintf("<script src=\"%s\"></script>", tokens[1].value)
+}
+
 // ? untested
 func ProcessLine(tokens []Token) string {
 	if len(tokens) == 0 {
@@ -180,6 +190,8 @@ func ProcessLine(tokens []Token) string {
 			return processBlockOpen(tokens)
 		} else if tokens[0].value == "li" {
 			return processListItem(tokens)
+		} else if tokens[0].value == "import" {
+			return processImport(tokens)
 		}
 
 	case CHARACTER:

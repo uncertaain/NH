@@ -1,3 +1,4 @@
-@bold !title h1 "Hello"
-@funny h1 "Hi"
-!name text "Hi"
+import "style.css"
+import "script.js"
+
+@bold h1 "Welcome"
