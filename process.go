@@ -69,6 +69,9 @@ func processButton(tokens []Token) string {
 
 // ? untested
 func processClassDecl(tokens []Token) string {
+	if tokens[2].value == "!" {
+		return processIdClassDecl(tokens)
+	}
 
 	// NOTE i don't particularly like this but whatever
 	var new_tokens = []Token{tokens[2], tokens[3], {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}}
@@ -84,9 +87,22 @@ func processClassDecl(tokens []Token) string {
 	return ProcessLine(new_tokens)
 }
 
+func processIdClassDecl(tokens []Token) string {
+	var new_tokens = []Token{tokens[4], tokens[5], {CHARACTER, "["}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}, {CHARACTER, ","}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, tokens[3].value}}
+
+	for i := 7; i < len(tokens); i++ {
+		new_tokens = append(new_tokens, tokens[i])
+	}
+
+	if len(tokens) <= 6 {
+		new_tokens = append(new_tokens, Token{CHARACTER, "]"})
+	}
+
+	return ProcessLine(new_tokens)
+}
+
 // ? untested
 func processIdDecl(tokens []Token) string {
-
 	// NOTE i don't particularly like this but whatever
 	var new_tokens = []Token{tokens[2], tokens[3], {CHARACTER, "["}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}}
 
