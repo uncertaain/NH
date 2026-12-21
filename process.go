@@ -8,8 +8,6 @@ import (
 
 var nesting_stack []string
 
-// Takes in a string content and wraps it in an html element
-// e.g. wrapContent("Hello", "p") would give <p>Hello</p>
 func wrapContent(content string, element string, args string) string {
 	if args != "" {
 		return fmt.Sprintf("<%s %s>%s</%s>", element, args, content, element)
@@ -25,7 +23,7 @@ func getArgs(tokens []Token) string {
 	// TODO[2] add asserts here
 
 	var pos int
-	for i := 0; i < len(tokens); i++ {
+	for i := range tokens {
 		if tokens[i].value == "[" {
 			pos = i + 1
 		}

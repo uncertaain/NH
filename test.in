@@ -1,4 +1,6 @@
 import "style.css"
 import "script.js"
 
-@bold h1 "Welcome"
+div
+  text "Hello" [style="color: red"]
+end
