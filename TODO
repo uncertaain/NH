@@ -1,6 +1,8 @@
+CURRENT VERSION: 0.0.446
+
 0.1:
 
-tests
+parser tests
 error handling
 documentation
 
@@ -8,4 +10,5 @@ documentation
 allow for multiple statements to be written on the same line
 lists shorthand (not having to write li)
 implied text without having to specify
+tables
 constants / variables?

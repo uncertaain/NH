@@ -14,7 +14,7 @@ func TestWrapContent(t *testing.T) {
 }
 
 func TestProcessLine(t *testing.T) {
-	// All test tests, no errors checked for
+	// All text tests, no errors checked for
 	assert.Equal(t, "<p>Hello</p>", ProcessLine([]Token{{IDENTIFIER, "text"}, {STRING_LIT, "Hello"}}))
 	assert.Equal(t, "<p>Hello_123 World\"</p>", ProcessLine([]Token{{IDENTIFIER, "text"}, {STRING_LIT, "Hello_123 World\""}}))
 	assert.Equal(t, "<p class=\"myclass\">Hello</p>", ProcessLine([]Token{{IDENTIFIER, "text"}, {STRING_LIT, "Hello"}, {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}}))
@@ -41,4 +41,32 @@ func TestProcessLine(t *testing.T) {
 	// All div tests, no errors checked for
 	assert.Equal(t, "<div>", ProcessLine([]Token{{IDENTIFIER, "div"}}))
 	assert.Equal(t, "<div class=\"myclass\">", ProcessLine([]Token{{IDENTIFIER, "div"}, {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}}))
+
+	// All img tests, no errors checked for
+	assert.Equal(t, "<img src=\"source.png\">", ProcessLine([]Token{{IDENTIFIER, "img"}, {CHARACTER, "["}, {IDENTIFIER, "src"}, {CHARACTER, "="}, {STRING_LIT, "source.png"}, {CHARACTER, "]"}}))
+	assert.Equal(t, "<img src=\"source.png\" class=\"myclass\">", ProcessLine([]Token{{IDENTIFIER, "img"}, {CHARACTER, "["}, {IDENTIFIER, "src"}, {CHARACTER, "="}, {STRING_LIT, "source.png"}, {CHARACTER, ","}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}}))
+
+	// All end tests, no errors checked for
+	ProcessLine([]Token{{IDENTIFIER, "div"}})
+	ProcessLine([]Token{{IDENTIFIER, "ul"}})
+	ProcessLine([]Token{{IDENTIFIER, "ol"}})
+	ProcessLine([]Token{{IDENTIFIER, "li"}})
+	assert.Equal(t, "</li>", ProcessLine([]Token{{IDENTIFIER, "end"}}))
+	assert.Equal(t, "</ol>", ProcessLine([]Token{{IDENTIFIER, "end"}}))
+	assert.Equal(t, "</ul>", ProcessLine([]Token{{IDENTIFIER, "end"}}))
+	assert.Equal(t, "</div>", ProcessLine([]Token{{IDENTIFIER, "end"}}))
+
+	// All ol / ul tests, no errors checked for
+	assert.Equal(t, "<ul>", ProcessLine([]Token{{IDENTIFIER, "ul"}}))
+	assert.Equal(t, "<ol class=\"myclass\">", ProcessLine([]Token{{IDENTIFIER, "ol"}, {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}}))
+
+	// All li tests, no errors checked for
+	assert.Equal(t, "<li>Hello</li>", ProcessLine([]Token{{IDENTIFIER, "li"}, {STRING_LIT, "Hello"}}))
+	assert.Equal(t, "<li>Hello_123 World\"</li>", ProcessLine([]Token{{IDENTIFIER, "li"}, {STRING_LIT, "Hello_123 World\""}}))
+	assert.Equal(t, "<li class=\"myclass\">Hello</li>", ProcessLine([]Token{{IDENTIFIER, "li"}, {STRING_LIT, "Hello"}, {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}}))
+	assert.Equal(t, "<li href=\"mywebsite.com\" id=\"myid\">Hello</li>", ProcessLine([]Token{{IDENTIFIER, "li"}, {STRING_LIT, "Hello"}, {CHARACTER, "["}, {IDENTIFIER, "href"}, {CHARACTER, "="}, {STRING_LIT, "mywebsite.com"}, {CHARACTER, ","}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, "myid"}, {CHARACTER, "]"}}))
+
+	// All import tests, no errors checked for
+	assert.Equal(t, "<script src=\"file.js\"></script>", ProcessLine([]Token{{IDENTIFIER, "import"}, {STRING_LIT, "file.js"}}))
+	assert.Equal(t, "<link rel=\"stylesheet\" href=\"styles.css\">", ProcessLine([]Token{{IDENTIFIER, "import"}, {STRING_LIT, "styles.css"}}))
 }
