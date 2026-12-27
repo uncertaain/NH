@@ -3,10 +3,13 @@ CURRENT VERSION: 0.0.446
 0.1:
 
 parser tests
+test class and id shorthands
 error handling
-documentation
 
 0.2:
+id and class shorthands to work with div and other similar elements?
+automatically create html structure e.g. head and body and <html>
+comments
 allow for multiple statements to be written on the same line
 lists shorthand (not having to write li)
 implied text without having to specify
