@@ -1,10 +1,10 @@
-CURRENT VERSION: 0.0.446
+CURRENT VERSION: 0.0.637
 
 0.1:
 
 parser tests
-test class and id shorthands
 error handling
+check for errors in tests
 
 0.2:
 id and class shorthands to work with div and other similar elements?

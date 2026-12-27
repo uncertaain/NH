@@ -1,6 +1,1 @@
-import "style.css"
-import "script.js"
-
-div
-  text "Hello" [style="color: red"]
-end
+@bold !id text "Hello"

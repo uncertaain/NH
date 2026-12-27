@@ -1,5 +1,5 @@
 # NH
-## Version 0.1 documentation
+# Version 0.1 documentation
 
 A simple html like language which compiles directly into raw html, is designed to be a better, simpler version of html
 

@@ -87,7 +87,7 @@ func processClassDecl(tokens []Token) string {
 }
 
 func processIdClassDecl(tokens []Token) string {
-	var new_tokens = []Token{tokens[4], tokens[5], {CHARACTER, "["}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}, {CHARACTER, ","}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, tokens[3].value}}
+	var new_tokens = []Token{tokens[4], tokens[5], {CHARACTER, "["}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, tokens[3].value}, {CHARACTER, ","}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, tokens[1].value}}
 
 	for i := 7; i < len(tokens); i++ {
 		new_tokens = append(new_tokens, tokens[i])

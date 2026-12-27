@@ -69,4 +69,16 @@ func TestProcessLine(t *testing.T) {
 	// All import tests, no errors checked for
 	assert.Equal(t, "<script src=\"file.js\"></script>", ProcessLine([]Token{{IDENTIFIER, "import"}, {STRING_LIT, "file.js"}}))
 	assert.Equal(t, "<link rel=\"stylesheet\" href=\"styles.css\">", ProcessLine([]Token{{IDENTIFIER, "import"}, {STRING_LIT, "styles.css"}}))
+
+	// All class shorthand tests, no errors checked for
+	assert.Equal(t, "<p class=\"bold\">Hello</p>", ProcessLine([]Token{{CHARACTER, "@"}, {IDENTIFIER, "bold"}, {IDENTIFIER, "text"}, {STRING_LIT, "Hello"}}))
+	assert.Equal(t, "<a class=\"bold\"id=\"hi\" href=\"link.com\">Hello</a>", ProcessLine([]Token{{CHARACTER, "@"}, {IDENTIFIER, "bold"}, {IDENTIFIER, "link"}, {STRING_LIT, "Hello"}, {CHARACTER, "["}, {IDENTIFIER, "id"}, {CHARACTER, "="}, {STRING_LIT, "hi"}, {CHARACTER, ","}, {IDENTIFIER, "href"}, {CHARACTER, "="}, {STRING_LIT, "link.com"}, {CHARACTER, "]"}}))
+
+	// All id shorthand tests, no errors checked for
+	assert.Equal(t, "<p id=\"bold\">Hello</p>", ProcessLine([]Token{{CHARACTER, "!"}, {IDENTIFIER, "bold"}, {IDENTIFIER, "text"}, {STRING_LIT, "Hello"}}))
+	assert.Equal(t, "<a id=\"bold\"class=\"hi\" href=\"link.com\">Hello</a>", ProcessLine([]Token{{CHARACTER, "!"}, {IDENTIFIER, "bold"}, {IDENTIFIER, "link"}, {STRING_LIT, "Hello"}, {CHARACTER, "["}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "hi"}, {CHARACTER, ","}, {IDENTIFIER, "href"}, {CHARACTER, "="}, {STRING_LIT, "link.com"}, {CHARACTER, "]"}}))
+
+	// All combined shorthand tests, no errors checked for
+	assert.Equal(t, "<p id=\"this\" class=\"bold\">Hello</p>", ProcessLine([]Token{{CHARACTER, "@"}, {IDENTIFIER, "bold"}, {CHARACTER, "!"}, {IDENTIFIER, "this"}, {IDENTIFIER, "text"}, {STRING_LIT, "Hello"}}))
+	assert.Equal(t, "<a id=\"hi\" class=\"bold\"color=\"red\" href=\"link.com\">Hello</a>", ProcessLine([]Token{{CHARACTER, "@"}, {IDENTIFIER, "bold"}, {CHARACTER, "!"}, {IDENTIFIER, "hi"}, {IDENTIFIER, "link"}, {STRING_LIT, "Hello"}, {CHARACTER, "["}, {IDENTIFIER, "color"}, {CHARACTER, "="}, {STRING_LIT, "red"}, {CHARACTER, ","}, {IDENTIFIER, "href"}, {CHARACTER, "="}, {STRING_LIT, "link.com"}, {CHARACTER, "]"}}))
 }
