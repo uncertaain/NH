@@ -15,12 +15,14 @@ func wrapContent(content string, element string, args string) string {
 	return fmt.Sprintf("<%s>%s</%s>", element, content, element)
 }
 
-func getArgs(tokens []Token) string {
+func getArgs(tokens []Token) (error, string) {
 	if len(tokens) <= 2 {
-		return ""
+		return nil, ""
 	}
 
-	// TODO[2] add asserts here
+	if tokens[2].value != "[" {
+		return WriteError(0, tokens, 2), ""
+	}
 
 	var pos int
 	for i := range tokens {
@@ -42,27 +44,39 @@ func getArgs(tokens []Token) string {
 		}
 	}
 
-	return args
+	return nil, args
 }
 
 // ? untested
 func processText(tokens []Token) string {
 	// TODO[1] error handling
-	args := getArgs(tokens)
+	err, args := getArgs(tokens)
+	if err != nil {
+		panic(err)
+	}
+
 	return wrapContent(tokens[1].value, "p", args)
 }
 
 // ? untested
 func processHeader(tokens []Token) string {
 	// TODO[1] error handling
-	args := getArgs(tokens)
+	err, args := getArgs(tokens)
+	if err != nil {
+		panic(err)
+	}
+
 	return wrapContent(tokens[1].value, tokens[0].value, args)
 }
 
 // ? untested
 func processButton(tokens []Token) string {
 	// TODO[1] error handling
-	args := getArgs(tokens)
+	err, args := getArgs(tokens)
+	if err != nil {
+		panic(err)
+	}
+
 	return wrapContent(tokens[1].value, tokens[0].value, args)
 }
 
@@ -118,7 +132,11 @@ func processIdDecl(tokens []Token) string {
 
 func processLink(tokens []Token) string {
 	// TODO[1] error handling
-	args := getArgs(tokens)
+	err, args := getArgs(tokens)
+	if err != nil {
+		panic(err)
+	}
+
 	return wrapContent(tokens[1].value, "a", args)
 }
 
@@ -130,12 +148,20 @@ func processEndBlock() string {
 }
 
 func processImage(tokens []Token) string {
-	args := getArgs(tokens)
+	err, args := getArgs(tokens)
+	if err != nil {
+		panic(err)
+	}
+
 	return fmt.Sprintf("<img %s>", args)
 }
 
 func processBlockOpen(tokens []Token) string {
-	args := getArgs(tokens)
+	err, args := getArgs(tokens)
+	if err != nil {
+		panic(err)
+	}
+
 	nesting_stack = append(nesting_stack, tokens[0].value)
 
 	if len(args) > 0 {
@@ -146,7 +172,11 @@ func processBlockOpen(tokens []Token) string {
 
 func processListItem(tokens []Token) string {
 	if len(tokens) > 1 && tokens[1].token_type == STRING_LIT {
-		args := getArgs(tokens)
+		err, args := getArgs(tokens)
+		if err != nil {
+			panic(err)
+		}
+
 		return wrapContent(tokens[1].value, tokens[0].value, args)
 	}
 	return processBlockOpen(tokens)

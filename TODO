@@ -14,4 +14,16 @@ allow for multiple statements to be written on the same line
 lists shorthand (not having to write li)
 implied text without having to specify
 tables
+forms
+span
+text styles (bold etc...)
+boolean attributes -> I think this might already work but hasn't been tested fully
 constants / variables?
+fix html injection with statements like text "<h1>Hello</h1>"
+support for inline css / js maybe?
+
+0.3
+multiple classes for one object like @bold @italic text "hello"
+expressions like text var1 + "hi"
+conditions
+loops
