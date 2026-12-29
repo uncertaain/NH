@@ -20,8 +20,9 @@ func getArgs(tokens []Token) (error, string) {
 		return nil, ""
 	}
 
-	if tokens[2].value != "[" {
-		return WriteError(0, tokens, 2), ""
+	err := CheckArgErrors(tokens)
+	if err != nil {
+		return err, ""
 	}
 
 	var pos int

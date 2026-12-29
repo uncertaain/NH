@@ -13,6 +13,25 @@ func TestWrapContent(t *testing.T) {
 	assert.Equal(t, "<p class=\"myclass\", id=\"myid\">Hello</p>", wrapContent("Hello", "p", "class=\"myclass\", id=\"myid\""))
 }
 
+func TestGetArgs(t *testing.T) {
+
+	// All getArgs for data elements tests
+	err, _ := getArgs([]Token{{IDENTIFIER, "text"}, {STRING_LIT, "Hello"}, {CHARACTER, "abc"}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}})
+	assert.Error(t, err)
+
+	err, _ = getArgs([]Token{{IDENTIFIER, "button"}, {STRING_LIT, "Hello"}, {CHARACTER, "/"}})
+	assert.Error(t, err)
+
+	err, _ = getArgs([]Token{{IDENTIFIER, "div"}, {CHARACTER, "abc"}, {IDENTIFIER, "class"}, {CHARACTER, "="}, {STRING_LIT, "myclass"}, {CHARACTER, "]"}})
+	assert.Error(t, err)
+
+	err, _ = getArgs([]Token{{IDENTIFIER, "ol"}, {CHARACTER, "/"}})
+	assert.Error(t, err)
+
+	err, _ = getArgs([]Token{{IDENTIFIER, "h5"}, {STRING_LIT, "Hello"}})
+	assert.Nil(t, err)
+}
+
 func TestProcessLine(t *testing.T) {
 	// All text tests, no errors checked for
 	assert.Equal(t, "<p>Hello</p>", ProcessLine([]Token{{IDENTIFIER, "text"}, {STRING_LIT, "Hello"}}))

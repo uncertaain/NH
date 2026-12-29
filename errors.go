@@ -2,14 +2,38 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 )
 
 const RED = "\033[31m"
 const CLEAR = "\033[0m"
 
+// Elements that can hold a string data value like text "Hello" but not img [src="web.png"]
+var DATA_ELEMENTS = []string{"text", "h1", "h2", "h3", "h4", "h5", "h6", "li", "button", "link"}
+
 var ERRORS = []string{
 	"Error: expected '[' after object declaration",
+}
+
+// TODO
+// TODO check that elements like <img> dont have data like 'img "Hello"'
+// TODO do error checking for @class elements
+
+// ? DOES
+// ? basic errors work containing brackets, not tested though
+func CheckArgErrors(tokens []Token) error {
+	if slices.Index(DATA_ELEMENTS, tokens[0].value) != -1 {
+		if tokens[2].value != "[" {
+			return WriteError(0, tokens, 2)
+		}
+	} else {
+		if tokens[1].value != "[" {
+			return WriteError(0, tokens, 1)
+		}
+	}
+
+	return nil
 }
 
 func WriteError(code int, tokens []Token, invalid_token int) error {
